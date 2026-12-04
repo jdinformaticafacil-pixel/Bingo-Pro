@@ -6861,5 +6861,47 @@ window.addEventListener('load', function () {
     if (document.documentElement.classList.contains('tv')) cfg.confirmReset = true;
 });
 </script>
+<style id="tema-tv">
+/* ===== Tema TV: alto contraste, legible desde el sofá ===== */
+html.tv body { background: #0b1026; padding: 2vh 2.5vw; }
+html.tv .window { background: transparent; border: 0; box-shadow: none; padding: 0; }
+html.tv .header-bar { background: transparent; box-shadow: none; padding: 0 1vw 1vh; font-size: 3vh; }
+html.tv .bingo-grid { background: #141b3c; border: 0; box-shadow: none; border-radius: 2vh; padding: 1.2vh; }
+html.tv .bola { background: #1f2850 !important; border: 2px solid #2f3a6b; color: #8f9ac9; box-shadow: none; }
+html.tv .bola.marcada { background: #ffc83d !important; border-color: #ffe29a; color: #14100a !important; transform: none; }
+html.tv .bola.marcada::after { display: none; }
+html.tv .bola.ultima { background: #ff3d7f !important; border: 0.5vh solid #fff !important; color: #fff !important; }
+html.tv .side-panel { background: #141b3c; border: 0; box-shadow: none; border-radius: 2vh; padding: 1.5vh 1vw; }
+html.tv .side-panel > * { flex-shrink: 0; }
+html.tv .visor-box { background: transparent; border: 0; box-shadow: none; padding: 0 0 1vh; }
+html.tv .num-grande { width: 27vh; height: 27vh; font-size: 15vh; margin-bottom: 1vh; background: #fff; color: #0b1026; border: 1.2vh solid #ffc83d; box-shadow: none; }
+html.tv #ultimas { margin: 0 0 1.5vh; }
+html.tv #ultimas span { background: #1f2850; border-color: #ffc83d; color: #fff; margin: 0 0.3vw; }
+html.tv #ultimas { gap: 0; }
+html.tv .btn-sacar { background: #ff3d7f; border-radius: 2vh; box-shadow: none; }
+html.tv #main-controls-grid { gap: 1vh; }
+html.tv #main-controls-grid .ctrl-btn, html.tv #main-controls-grid #btn-auto {
+    background: #28336a !important; color: #fff !important; box-shadow: none; border-radius: 1.5vh; min-height: 7.5vh; }
+html.tv #main-controls-grid #btn-auto { background: #12805c !important; }
+html.tv #main-controls-grid #btn-auto.btn-auto-on { background: #b45309 !important; }
+html.tv #main-controls-grid .ctrl-btn .btn-icon { display: none; }
+html.tv #main-controls-grid .ctrl-btn .btn-label { font-size: 2.4vh; }
+html.tv .status { background: transparent; color: #8f9ac9; }
+html.tv #res-info { display: none; }
+html.tv *:focus { outline: 0.7vh solid #00e5ff !important; outline-offset: 1px; }
+</style>
+<script id="tv-idioma">
+/* En la tele, español salvo que se haya elegido otro idioma */
+window.addEventListener('load', function () {
+    if (!document.documentElement.classList.contains('tv')) return;
+    var guardado = null;
+    try { guardado = localStorage.getItem('tv_lang_elegido'); } catch (e) {}
+    setLang(guardado || 'es');
+    document.addEventListener('click', function (e) {
+        var m = /btn-lang-(es|en|sk)$/.exec(e.target.id || '');
+        if (m) { try { localStorage.setItem('tv_lang_elegido', m[1]); } catch (err) {} }
+    });
+});
+</script>
 </body>
 </html>
