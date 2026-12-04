@@ -2551,10 +2551,10 @@ function sizeBolas() {
     const rect = grid.getBoundingClientRect();
     const cols = 10, rows = 9, gap = 3;
     const size = Math.max(Math.floor(Math.min(
-        (rect.width  - 12 - (cols-1)*gap) / cols,
-        (rect.height - 12 - (rows-1)*gap) / rows
+        (rect.width  - (document.documentElement.classList.contains('tv') ? 8 : 12) - (cols-1)*gap) / cols,
+        (rect.height - (document.documentElement.classList.contains('tv') ? 8 : 12) - (rows-1)*gap) / rows
     )), 10);
-    const fs = Math.max(Math.floor(size * 0.38), 8);
+    const fs = Math.max(Math.floor(size * (document.documentElement.classList.contains('tv') ? 0.48 : 0.38)), 8);
     document.querySelectorAll('.bola').forEach(b => {
         b.style.width = size+'px'; b.style.height = size+'px'; b.style.fontSize = fs+'px';
     });
@@ -6908,6 +6908,17 @@ window.addEventListener('load', function () {
 .bola, .num-grande, #fs-visor, .fs-ball, .fc-cell, .hist-ball, #ultimas span, .cd-number, html.tv .bola {
     font-family: Arial, 'Helvetica Neue', Roboto, sans-serif !important; font-weight: 700 !important;
 }
+</style>
+<style id="tv-margenes">
+/* Menos márgenes en la tele para agrandar las bolas */
+html.tv body { padding: 0.8vh 1vw; }
+html.tv .header-bar { padding: 0 0.5vw; font-size: 2.4vh; }
+html.tv .window { gap: 0.5vh; }
+html.tv .main-content { gap: 0.8vw; }
+html.tv .bingo-grid { padding: 0.5vh; border-width: 0; }
+html.tv .status { padding: 0 0.5vw; font-size: 1.5vh; }
+html.tv .side-panel { flex: 0 0 38vh; width: 38vh; min-width: 0; max-width: 38vh; padding: 1vh; }
+html.tv .bingo-grid { flex: 1 1 0; } html.tv #ultimas span { width: 6.4vh; height: 6.4vh; flex: 0 0 6.4vh; margin: 0 0.35vh; font-size: 3.2vh; }
 </style>
 </body>
 </html>
