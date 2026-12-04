@@ -6797,6 +6797,7 @@ window.addEventListener('resize', function () { if (typeof sizeBolas === 'functi
     }
     document.addEventListener('keydown', function (e) {
         var dir = { 37: [-1, 0], 38: [0, -1], 39: [1, 0], 40: [0, 1] }[e.keyCode];
+        if (dir && dir[0] && document.activeElement.type === 'range') return;
         if (dir) { e.preventDefault(); mover(dir[0], dir[1]); return; }
         if (e.keyCode === 13) {
             var el = document.activeElement;
@@ -6834,13 +6835,13 @@ html.tv #main-controls-grid { grid-auto-rows: -webkit-max-content; grid-auto-row
 html.tv #main-controls-grid .ctrl-btn { overflow: visible; min-height: 8vh; }
 /* modo sencillo en la tele */
 html.tv [onclick="abrirRed()"], html.tv [onclick="abrirFxDrawer()"], html.tv [onclick="abrirGuardar()"],
-html.tv [onclick="abrirCrearCarton()"], html.tv [onclick="abrirHistorial()"], html.tv [onclick="abrirConfig()"],
+html.tv [onclick="abrirCrearCarton()"], html.tv [onclick="abrirHistorial()"],
 html.tv [onclick="abrirAyuda()"], html.tv #main-controls-grid [onclick="cantarTodasLasBolas()"],
 html.tv #main-controls-grid [onclick="abrirPantallaCompleta()"], html.tv .ctrl-cat-lbl { display: none !important; }
 html.tv #main-controls-grid { grid-template-columns: repeat(4, 1fr); }
 html.tv #main-controls-grid [onclick="cantarUltimas6()"], html.tv #btn-mute,
 html.tv [onclick="resetJuego()"] { grid-column: span 2; }
-html.tv [onclick="resetJuego()"] { grid-column: 1 / -1; }
+html.tv [onclick="resetJuego()"], html.tv [onclick="abrirConfig()"] { grid-column: span 2; }
 html.tv #main-controls-grid .btn-icon { font-size: 3vh; }
 html.tv #main-controls-grid .btn-label { font-size: 2.2vh; }
 </style>
@@ -6920,5 +6921,37 @@ html.tv .status { padding: 0 0.5vw; font-size: 1.5vh; }
 html.tv .side-panel { flex: 0 0 38vh; width: 38vh; min-width: 0; max-width: 38vh; padding: 1vh; }
 html.tv .bingo-grid { flex: 1 1 0; } html.tv #ultimas span { width: 6.4vh; height: 6.4vh; flex: 0 0 6.4vh; margin: 0 0.35vh; font-size: 3.2vh; }
 </style>
+<style id="velocidad-css">
+#velocidad { display: none; }
+html.tv #velocidad { display: flex; align-items: center; justify-content: space-between; grid-column: 1 / -1; color: #fff; font-weight: 700; font-size: 2.2vh; text-align: center; }
+html.tv #velocidad button { width: 11vh; min-height: 6.5vh; background: #28336a; color: #fff; font-size: 3.5vh; border-radius: 1.5vh; }
+</style>
+<script id="velocidad-js">
+/* Velocidad del modo automático, directamente en la pantalla de la tele */
+window.addEventListener('load', function () {
+    var auto = document.getElementById('btn-auto');
+    var fila = document.createElement('div');
+    fila.id = 'velocidad';
+    fila.innerHTML = '<button type="button" aria-label="Menos segundos">&minus;</button><span></span><button type="button" aria-label="Más segundos">+</button>';
+    auto.parentNode.insertBefore(fila, auto.nextSibling);
+    var texto = fila.querySelector('span'), botones = fila.querySelectorAll('button');
+    function pintar() { texto.textContent = 'Una bola cada ' + cfg.intervalo + ' s'; }
+    function cambiar(d) {
+        cfg.intervalo = Math.max(2, Math.min(60, Number(cfg.intervalo) + d));
+        persistirConfig();
+        pintar();
+        if (autoRunning) {
+            clearTimeout(autoTimer);
+            document.getElementById('auto-status').textContent = 'AUTO ' + cfg.intervalo + 's';
+            programarSiguiente();
+        }
+    }
+    botones[0].onclick = function () { cambiar(-1); };
+    botones[1].onclick = function () { cambiar(1); };
+    // refrescar si se cambia desde Config
+    document.addEventListener('click', function () { setTimeout(pintar, 0); });
+    pintar();
+});
+</script>
 </body>
 </html>
