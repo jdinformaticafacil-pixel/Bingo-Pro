@@ -6820,5 +6820,46 @@ window.addEventListener('resize', function () { if (typeof sizeBolas === 'functi
     });
 })();
 </script>
+<style id="mejoras-css">
+#ultimas { display: flex; justify-content: center; gap: 6px; margin-top: 6px; min-height: 28px; }
+#ultimas span { width: 28px; height: 28px; border-radius: 50%; background: #ede9fe; border: 2px solid #7c3aed;
+    color: #4c1d95; font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+html.tv #ultimas { min-height: 7vh; gap: 1vw; }
+html.tv #ultimas span { width: 7vh; height: 7vh; font-size: 3.4vh; }
+@media (max-width: 480px) and (orientation: portrait) {
+    html:not(.tv) .side-panel { flex-direction: column; flex-wrap: nowrap; align-items: stretch; max-height: 52vh; }
+    html:not(.tv) .side-panel > * { flex: 0 0 auto; }
+}
+html.tv #main-controls-grid { grid-auto-rows: -webkit-max-content; grid-auto-rows: max-content; }
+html.tv #main-controls-grid .ctrl-btn { overflow: visible; min-height: 8vh; }
+/* modo sencillo en la tele */
+html.tv [onclick="abrirRed()"], html.tv [onclick="abrirFxDrawer()"], html.tv [onclick="abrirGuardar()"],
+html.tv [onclick="abrirCrearCarton()"], html.tv [onclick="abrirHistorial()"], html.tv [onclick="abrirConfig()"],
+html.tv [onclick="abrirAyuda()"], html.tv #main-controls-grid [onclick="cantarTodasLasBolas()"],
+html.tv #main-controls-grid [onclick="abrirPantallaCompleta()"], html.tv .ctrl-cat-lbl { display: none !important; }
+html.tv #main-controls-grid { grid-template-columns: repeat(4, 1fr); }
+html.tv #main-controls-grid [onclick="cantarUltimas6()"], html.tv #btn-mute,
+html.tv [onclick="resetJuego()"] { grid-column: span 2; }
+html.tv [onclick="resetJuego()"] { grid-column: 1 / -1; }
+html.tv #main-controls-grid .btn-icon { font-size: 3vh; }
+html.tv #main-controls-grid .btn-label { font-size: 2.2vh; }
+</style>
+<script id="mejoras-js">
+/* Muestra las 5 bolas anteriores bajo el número actual */
+window.addEventListener('load', function () {
+    var visor = document.getElementById('visor');
+    var caja = document.createElement('div');
+    caja.id = 'ultimas';
+    visor.parentNode.insertBefore(caja, visor.nextSibling);
+    function pintar() {
+        caja.innerHTML = historialBolas.slice(-6, -1).reverse().map(function (n) { return '<span>' + n + '</span>'; }).join('');
+        sizeBolas();
+    }
+    new MutationObserver(pintar).observe(visor, { childList: true, characterData: true, subtree: true });
+    pintar();
+    // en la tele, pedir confirmación antes de borrar la partida
+    if (document.documentElement.classList.contains('tv')) cfg.confirmReset = true;
+});
+</script>
 </body>
 </html>
