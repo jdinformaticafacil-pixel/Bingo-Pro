@@ -119,7 +119,7 @@
             color: #1c1917 !important;
         }
         .bola.marcada::after {
-            content: ''; position: absolute; inset: 18%;
+            content: ''; position: absolute; top:18%;right:18%;bottom:18%;left:18%;inset: 18%;
             border: 2px solid rgba(146,64,14,0.5); border-radius: 50%;
         }
         .bola.ultima {
@@ -266,7 +266,7 @@
            PANTALLA COMPLETA — LAYOUT SPLIT RESIZABLE
         ============================================================ */
         #fullscreen-overlay {
-            display: none; position: fixed; inset: 0;
+            display: none; position: fixed; top:0;right:0;bottom:0;left:0;inset: 0;
             background: #060616; z-index: 2000;
             /* Cover Android URL bar shown for file:// URIs */
             padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -482,7 +482,7 @@
         .fc-cell.marcado::after {
             content: '';
             position: absolute;
-            inset: 12%;
+            top:12%;right:12%;bottom:12%;left:12%;inset: 12%;
             border: 3px solid rgba(255,255,255,0.6);
             border-radius: 50%;
             pointer-events: none;
@@ -500,7 +500,7 @@
 
         /* BINGO ALERT */
         .fs-bingo-alert {
-            position: absolute; inset: 0; display: flex; flex-direction: column;
+            position: absolute; top:0;right:0;bottom:0;left:0;inset: 0; display: flex; flex-direction: column;
             align-items: center; justify-content: center;
             font-family: 'Black Ops One', cursive; font-size: clamp(32px,8vmin,72px);
             font-weight: 900; color: gold;
@@ -518,7 +518,7 @@
            MODALES
         ============================================================ */
         .modal-overlay {
-            display: none; position: fixed; inset: 0;
+            display: none; position: fixed; top:0;right:0;bottom:0;left:0;inset: 0;
             background: rgba(0,0,0,0.65); z-index: 1000;
             justify-content: center; align-items: center; padding: 12px;
             backdrop-filter: blur(2px);
@@ -710,7 +710,7 @@
 
         /* ---- COUNTDOWN OVERLAY ---- */
         #countdown-overlay {
-            display: flex; position: fixed; inset: 0; z-index: 3000;
+            display: flex; position: fixed; top:0;right:0;bottom:0;left:0;inset: 0; z-index: 3000;
             background: linear-gradient(135deg, rgba(76,29,149,0.97), rgba(109,40,217,0.97));
             flex-direction: column; align-items: center; justify-content: center;
             gap: 18px;
@@ -951,7 +951,7 @@
         ===================================================== */
         #player-screen {
             display: none;
-            position: fixed; inset: 0; z-index: 5000;
+            position: fixed; top:0;right:0;bottom:0;left:0;inset: 0; z-index: 5000;
             flex-direction: column;
             background: #060616;
             overflow: hidden;
@@ -1110,7 +1110,7 @@
             transform: scale(0.93);
         }
         .ps-carton-table td.ps-marcado::after {
-            content: ''; position: absolute; inset: 12%;
+            content: ''; position: absolute; top:12%;right:12%;bottom:12%;left:12%;inset: 12%;
             border: 2px solid rgba(255,255,255,0.6); border-radius: 50%; pointer-events: none;
         }
         /* Número ya salido del bombo servidor pero no marcado — atenuado */
@@ -1130,7 +1130,7 @@
         .ps-btn-limpiar { background: #6b7280; }
 
         .ps-bingo-flash {
-            position: absolute; inset: 0; display: flex; flex-direction: column;
+            position: absolute; top:0;right:0;bottom:0;left:0;inset: 0; display: flex; flex-direction: column;
             align-items: center; justify-content: center;
             font-family: 'Black Ops One', cursive; font-size: clamp(28px,7vmin,60px);
             color: gold; background: rgba(0,0,0,0.82);
@@ -1169,7 +1169,7 @@
 
         /* Modal de login */
         #login-modal {
-            display: none; position: fixed; inset: 0; z-index: 10000;
+            display: none; position: fixed; top:0;right:0;bottom:0;left:0;inset: 0; z-index: 10000;
             background: rgba(0,0,0,0.7); justify-content: center; align-items: center;
         }
         #login-modal.open { display: flex; }
@@ -1200,7 +1200,7 @@
 
         /* Modal PRO */
         #pro-modal {
-            display: none; position: fixed; inset: 0; z-index: 10000;
+            display: none; position: fixed; top:0;right:0;bottom:0;left:0;inset: 0; z-index: 10000;
             background: rgba(0,0,0,0.75); justify-content: center; align-items: center;
         }
         #pro-modal.open { display: flex; }
@@ -1242,7 +1242,7 @@
     
         /* ── FX DRAWER ─────────────────────────────────── */
         #fx-drawer-overlay {
-            display:none; position:fixed; inset:0; z-index:4500;
+            display:none; position:fixed; top:0;right:0;bottom:0;left:0;inset:0; z-index:4500;
             background:rgba(0,0,0,0.5); touch-action:none;
         }
         #fx-drawer-overlay.open { display:block; }
@@ -1964,7 +1964,7 @@
 <style>
 /* ---- WINNER OVERLAY ---- */
 .winner-overlay {
-    position: fixed; inset: 0; z-index: 9000;
+    position: fixed; top:0;right:0;bottom:0;left:0;inset: 0; z-index: 9000;
     background: rgba(10,5,30,0.92);
     display: flex; align-items: center; justify-content: center;
     animation: winFadeIn 0.5s ease;
@@ -1984,7 +1984,7 @@
     overflow: hidden;
 }
 .winner-confetti {
-    position: absolute; inset: 0; pointer-events: none;
+    position: absolute; top:0;right:0;bottom:0;left:0;inset: 0; pointer-events: none;
     overflow: hidden; border-radius: 24px;
 }
 .winner-trophy {
@@ -2569,7 +2569,7 @@ function sacarBola() {
         showToast(t('toast_bingo_complete'), 3000, 'success');
         return false;
     }
-    if (ultimaBola !== null) document.getElementById('b'+ultimaBola)?.classList.remove('ultima');
+    if (ultimaBola !== null) { const prevB = document.getElementById('b'+ultimaBola); if (prevB) prevB.classList.remove('ultima'); }
 
 
     const idx = Math.floor(Math.random() * bombo.length);
@@ -3743,7 +3743,7 @@ td.marcado{background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b)!importa
 .btn-linea{flex:1;min-width:90px;padding:11px 6px;font-family:'Black Ops One',cursive;font-size:clamp(13px,3.2vw,17px);letter-spacing:1px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:10px;cursor:pointer;box-shadow:0 4px 12px rgba(16,185,129,.45);transition:transform .1s;}
 .btn-linea:active{transform:scale(.95);}
 .btn-limpiar{padding:11px 12px;font-size:12px;font-weight:700;background:rgba(0,0,0,.14);color:#3a2a5a;border:none;border-radius:10px;cursor:pointer;}
-.bingo-flash{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,9vw,58px);font-weight:900;color:#7c3aed;background:rgba(245,243,255,.93);cursor:pointer;border-radius:14px;font-family:'Black Ops One',cursive;animation:bf .5s ease infinite alternate;text-shadow:0 0 20px rgba(124,58,237,.8);z-index:10;}
+.bingo-flash{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,9vw,58px);font-weight:900;color:#7c3aed;background:rgba(245,243,255,.93);cursor:pointer;border-radius:14px;font-family:'Black Ops One',cursive;animation:bf .5s ease infinite alternate;text-shadow:0 0 20px rgba(124,58,237,.8);z-index:10;}
 @keyframes bf{from{opacity:1}to{opacity:.5}}
 .zona-nueva{max-width:540px;margin:0 auto 28px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 .qty-label{color:#e9d5ff;font-size:13px;font-weight:700;white-space:nowrap;}
@@ -5946,7 +5946,7 @@ function setLang(lang) {
     }
     if (cdTimer && document.getElementById('countdown-overlay') && 
         !document.getElementById('countdown-overlay').classList.contains('hidden')) {
-        const n = parseInt(document.getElementById('cd-number')?.textContent) || 30;
+        const n = parseInt((document.getElementById('cd-number') || {}).textContent) || 30;
         const msgEl = document.getElementById('cd-msg');
         if (msgEl) {
             const msgs = getCDMsgs();
@@ -6736,6 +6736,87 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
             });
         }).catch(function() {});
+    });
+})();
+</script>
+<style id="tv-css">
+/* ===== MODO TV (LG webOS, mando a distancia) ===== */
+html.tv body { padding: 2.5vh 2.5vw; }               /* margen de seguridad */
+html.tv #auth-bar, html.tv .hdr-author { display: none !important; }
+html.tv .header-bar { font-size: 2.4vh; }
+html.tv .side-panel { flex: 1; max-width: 36vw; min-width: 30vw; }
+html.tv .num-grande { width: 24vh; height: 24vh; font-size: 12vh; }
+html.tv .btn-sacar { font-size: 3.4vh; min-height: 9vh; }
+html.tv .ctrl-btn { min-height: 6.5vh; }
+html.tv .ctrl-btn .btn-icon { font-size: 2.4vh; }
+html.tv .ctrl-btn .btn-label { font-size: 1.6vh; }
+html.tv .ctrl-cat-lbl, html.tv .status { font-size: 1.7vh; }
+html.tv #fs-visor { width: 30vh; height: 30vh; font-size: 16vh; }
+html.tv *:focus { outline: 0.7vh solid #00e5ff !important; outline-offset: 2px; }
+</style>
+<script id="tv-js">
+window.addEventListener('resize', function () { if (typeof sizeBolas === 'function') sizeBolas(); });
+/* ===== MODO TV: se activa en teles o añadiendo ?tv=1 a la dirección ===== */
+(function () {
+    if (!/web0s|webos|smart-?tv|netcast/i.test(navigator.userAgent) && !/[?&]tv=1/.test(location.search)) return;
+    document.documentElement.classList.add('tv');
+    var SEL = 'button, input, select, [onclick]';
+
+    function visible(el) {
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height || el.disabled) return false;
+        var x = r.left + r.width / 2, y = r.top + r.height / 2;
+        var top = document.elementFromPoint(x, y);   // solo lo que no está tapado
+        return !!top && (el === top || el.contains(top));
+    }
+    function items() {
+        return Array.prototype.filter.call(document.querySelectorAll(SEL), function (el) {
+            if (el.tabIndex < 0) el.tabIndex = 0;
+            return visible(el);
+        });
+    }
+    function inicial(list) {
+        var pref = ['cd-play-btn', 'fs-btn-sacar', 'btn-manual'];
+        for (var i = 0; i < list.length; i++) if (pref.indexOf(list[i].id) > -1) return list[i];
+        return list[0];
+    }
+    function mover(dx, dy) {
+        var list = items(), cur = document.activeElement;
+        if (list.indexOf(cur) < 0) { var f = inicial(list); if (f) f.focus(); return; }
+        var a = cur.getBoundingClientRect(), best = null, min = Infinity;
+        list.forEach(function (el) {
+            if (el === cur) return;
+            var b = el.getBoundingClientRect();
+            var x = (b.left + b.right - a.left - a.right) / 2, y = (b.top + b.bottom - a.top - a.bottom) / 2;
+            var adelante = x * dx + y * dy;
+            if (adelante <= 4) return;
+            var coste = adelante + 3 * Math.abs(x * dy - y * dx);
+            if (coste < min) { min = coste; best = el; }
+        });
+        if (best) best.focus();
+    }
+    document.addEventListener('keydown', function (e) {
+        var dir = { 37: [-1, 0], 38: [0, -1], 39: [1, 0], 40: [0, 1] }[e.keyCode];
+        if (dir) { e.preventDefault(); mover(dir[0], dir[1]); return; }
+        if (e.keyCode === 13) {
+            var el = document.activeElement;
+            if (el && el !== document.body && el.tagName !== 'BUTTON' && el.tagName !== 'INPUT') { e.preventDefault(); el.click(); }
+            else if (!el || el === document.body) { var f = inicial(items()); if (f) f.focus(); }
+        }
+        if (e.keyCode === 461) {   // botón "Atrás" del mando LG
+            e.preventDefault();
+            var abiertos = document.querySelectorAll('.modal-overlay.open');
+            if (abiertos.length) abiertos.forEach(function (m) { m.classList.remove('open'); });
+            else if (document.getElementById('fullscreen-overlay').classList.contains('open')) cerrarPantallaCompleta();
+        }
+    });
+    // al cerrarse la cuenta atrás, el foco pasa a "Sacar bola"
+    var cd = document.getElementById('countdown-overlay');
+    new MutationObserver(function () {
+        if (cd.classList.contains('hidden')) setTimeout(function () { var b = document.getElementById('btn-manual'); if (b) b.focus(); }, 300);
+    }).observe(cd, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('load', function () {
+        setTimeout(function () { var f = inicial(items()); if (f) f.focus(); if (typeof sizeBolas === 'function') sizeBolas(); }, 800);
     });
 })();
 </script>
